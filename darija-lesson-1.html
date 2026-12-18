@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darija with Purple – Lesson 1</title>
+<meta name="claude:search" content="A cartoon-style interactive lesson that teaches beginner Moroccan Darija to English and Dutch speakers. Flip ten introduction flashcards, then take a drag-and-drop matching test. Includes click sounds and calm background music. Similar to a Duolingo-style mini lesson.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#FFF4D6;--card:#fff;--ink:#1F1F3A;--line:#1F1F3A;--y:#FFC93C;--r:#FF5A5F;--b:#3D7BFF;--g:#2FBF71;--p:#8B5CF6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1A38;--card:#2B2A55;--ink:#FFF4D6;--line:#0C0B22}}
+:root[data-theme="dark"]{--bg:#1B1A38;--card:#2B2A55;--ink:#FFF4D6;--line:#0C0B22}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+.screen{display:none;max-width:560px;margin:0 auto;padding:28px 18px 40px;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px}
+.screen.on{display:flex}
+h1{font-size:clamp(34px,9vw,52px);margin:0;line-height:1.05}
+h2{font-size:clamp(26px,7vw,36px);margin:0}
+p{font-size:18px;line-height:1.45;margin:0;max-width:420px}
+.btn{font:inherit;font-weight:700;font-size:22px;color:#1F1F3A;background:var(--y);border:4px solid var(--line);border-radius:999px;padding:12px 34px;box-shadow:0 6px 0 var(--line);cursor:pointer;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--line)}
+.btn.red{background:var(--r);color:#fff}.btn.blue{background:var(--b);color:#fff}.btn.green{background:var(--g);color:#fff}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.bub:focus-visible,.slot:focus-visible,.card:focus-visible{outline:4px solid var(--p);outline-offset:3px}
+.pill{background:var(--b);color:#fff;border:3px solid var(--line);border-radius:999px;padding:4px 16px;font-weight:600;box-shadow:0 3px 0 var(--line)}
+#mus{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:5;font-size:22px;width:48px;height:48px;padding:0;border-radius:50%}
+.mascot{width:150px;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.bar{width:100%;max-width:420px;height:20px;border:4px solid var(--line);border-radius:999px;background:var(--card);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .3s}
+.deck{width:100%;max-width:380px;height:300px;perspective:1000px}
+.card{position:relative;width:100%;height:100%;cursor:pointer;transition:transform .28s,opacity .28s}
+.card.out{transform:translateX(-130%) rotate(-14deg);opacity:0}
+.card.back-out{transform:translateX(130%) rotate(14deg);opacity:0}
+.inner{position:absolute;inset:0;transition:transform .5s;transform-style:preserve-3d}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:5px solid var(--line);border-radius:28px;box-shadow:0 8px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px}
+.front{background:var(--y);color:#1F1F3A}.front.alt{background:var(--b);color:#fff}
+.back{background:var(--card);color:var(--ink);transform:rotateY(180deg)}
+.ar{font-size:52px;font-weight:700;line-height:1.2}
+.la{font-size:26px;font-weight:600}
+.en{font-size:34px;font-weight:700;color:var(--r)}
+.nl{font-size:22px;font-weight:600}
+.note{font-size:15px;opacity:.85;max-width:300px}
+.hint{font-size:14px;opacity:.7}
+.nav{display:flex;gap:16px;align-items:center}
+.arrow{width:64px;height:64px;padding:0;font-size:30px;border-radius:50%}
+.row{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:440px}
+.prompt{display:flex;align-items:center;gap:10px;background:var(--card);border:4px solid var(--line);border-radius:20px;padding:8px 10px;box-shadow:0 5px 0 var(--line);text-align:left}
+.prompt b{flex:1;font-size:17px}.prompt small{display:block;font-weight:500;opacity:.75}
+.slot{min-width:140px;min-height:50px;border:3px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;padding:3px}
+.slot.ok{border-color:var(--g);background:rgba(47,191,113,.2)}.slot.no{border-color:var(--r);background:rgba(255,90,95,.2)}
+#bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px;padding:10px;width:100%;max-width:440px;border:3px dashed var(--line);border-radius:20px}
+.bub{font:inherit;font-weight:600;font-size:17px;color:#1F1F3A;background:var(--y);border:3px solid var(--line);border-radius:999px;padding:8px 14px;cursor:grab;box-shadow:0 3px 0 var(--line);touch-action:manipulation}
+.bub.sel{background:var(--r);color:#fff;transform:scale(1.08)}
+.big{font-size:80px}
+.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="mus" class="btn" aria-label="Music on or off" title="Music">🎵</button>
+
+<section class="screen on" id="s-welcome">
+  <svg class="mascot" viewBox="0 0 160 150" aria-hidden="true"><ellipse cx="80" cy="140" rx="46" ry="7" fill="#1F1F3A" opacity=".2"/><path d="M80 12c38 0 62 30 62 66 0 36-20 58-62 58S18 114 18 78c0-36 24-66 62-66z" fill="#8B5CF6" stroke="#1F1F3A" stroke-width="6"/><circle cx="58" cy="70" r="12" fill="#fff" stroke="#1F1F3A" stroke-width="4"/><circle cx="102" cy="70" r="12" fill="#fff" stroke="#1F1F3A" stroke-width="4"/><circle cx="61" cy="72" r="5" fill="#1F1F3A"/><circle cx="105" cy="72" r="5" fill="#1F1F3A"/><path d="M60 98q20 20 40 0" fill="#FF5A5F" stroke="#1F1F3A" stroke-width="5" stroke-linejoin="round"/></svg>
+  <h1>Hi, I’m Purple!</h1>
+  <p>I’m Moroccan and a native Darija speaker. This is your first path to learn the basics of Darija.</p>
+  <button class="btn" id="start">Start</button>
+</section>
+
+<section class="screen" id="s-intro">
+  <span class="pill">Lesson 1</span>
+  <h1>Introduction</h1>
+  <p>Hello! Today we learn the things we say when we meet someone. Ten little cards, then a quick game.</p>
+  <p class="note">Darija in the front, English as our common language, and Dutch comments to help you. Tik op een kaart om hem om te draaien!</p>
+  <button class="btn red" id="go">Let’s go ➜</button>
+</section>
+
+<section class="screen" id="s-cards">
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <span class="pill" id="count">1 / 10</span>
+  <div class="deck"><div class="card" id="card" tabindex="0" role="button" aria-label="Flip card"></div></div>
+  <p class="hint">Tap the card to flip it ↻</p>
+  <div class="nav">
+    <button class="btn arrow blue" id="prev" aria-label="Previous card">←</button>
+    <button class="btn arrow red" id="next" aria-label="Next card">→</button>
+  </div>
+  <button class="btn green" id="toTest" style="display:none">Take the test!</button>
+</section>
+
+<section class="screen" id="s-test">
+  <h2>Match them up!</h2>
+  <p class="note">Drag each Darija bubble to its meaning (or tap a bubble, then tap a box).</p>
+  <div class="row" id="prompts"></div>
+  <div id="bank"></div>
+  <p id="msg" style="font-weight:600;min-height:26px"></p>
+  <button class="btn green" id="check" disabled>Check</button>
+</section>
+
+<section class="screen" id="s-win">
+  <div class="big pop">🎉</div>
+  <h1>100%! Congratulations!</h1>
+  <p>Mabrouk! (مبروك) Felicitaties! You nailed every greeting.</p>
+  <button class="btn red" id="finish">Finish</button>
+</section>
+
+<section class="screen" id="s-end">
+  <svg class="mascot" viewBox="0 0 160 150" aria-hidden="true"><path d="M80 12c38 0 62 30 62 66 0 36-20 58-62 58S18 114 18 78c0-36 24-66 62-66z" fill="#8B5CF6" stroke="#1F1F3A" stroke-width="6"/><path d="M44 72q14-14 28 0M88 72q14-14 28 0" fill="none" stroke="#1F1F3A" stroke-width="6" stroke-linecap="round"/><path d="M56 94q24 30 48 0z" fill="#FF5A5F" stroke="#1F1F3A" stroke-width="5" stroke-linejoin="round"/></svg>
+  <h1>Lesson 1 complete!</h1>
+  <p>Bslama! (بسلامة) Tot ziens! See you in the next lesson.</p>
+  <button class="btn blue" id="again">Play again</button>
+</section>
+
+<script>
+const C=[
+["سلام","Salam","Hello","Hallo","Salam betekent ‘hallo’. Je kunt het altijd gebruiken, bij vrienden én bij vreemden."],
+["لاباس؟","Labas?","How are you?","Hoe gaat het?","Letterlijk ‘geen kwaad?’. Dit is de populairste manier om ‘hoe gaat het?’ te vragen."],
+["لاباس، الحمد لله","Labas, hamdulillah","I’m fine, thank God","Goed, godzijdank","Het antwoord op labas? Hamdulillah (‘godzijdank’) hoort er bijna altijd bij."],
+["اشنو سميتك؟","Achno smitek?","What’s your name?","Hoe heet je?","Achno = wat, smitek = jouw naam. Letterlijk: ‘wat is jouw naam?’"],
+["سميتي …","Smiti …","My name is …","Ik heet …","Smiti = mijn naam. Zeg je naam erachter, bijvoorbeeld: Smiti Purple."],
+["متشرفين","Metsharfin","Nice to meet you","Aangenaam","Vriendelijk en beleefd, je zegt het als je iemand voor het eerst ontmoet."],
+["منين نتا؟","Mnin nta?","Where are you from?","Waar kom je vandaan?","Dit is de vorm voor een man. Tegen een vrouw zeg je: mnin nti? (منين نتي؟)"],
+["أنا من …","Ana mn …","I’m from …","Ik kom uit …","Ana = ik, mn = uit. Bijvoorbeeld: Ana mn Marrakech."],
+["شكرا","Shukran","Thank you","Dank je","Wil je extra nadruk? Zeg shukran bzaf (‘heel erg bedankt’)."],
+["بسلامة","Bslama","Goodbye","Tot ziens","Letterlijk ‘met veiligheid’. Je zegt het als je weggaat."]];
+const T=[0,1,3,4,8,9];
+const $=id=>document.getElementById(id);
+let ac=null,music=false,mt=null,i=0;
+function tone(f,d=.12,t='sine',v=.07,w=0){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+w;o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
+const sClick=()=>tone(660,.08,'triangle'),sFlip=()=>{tone(380,.1,'triangle');tone(560,.1,'triangle',.07,.07)},sWin=()=>[523,659,784,1047].forEach((f,k)=>tone(f,.25,'triangle',.08,k*.12)),sBad=()=>tone(180,.3,'sawtooth',.05);
+function toggleMusic(){music=!music;$('mus').style.opacity=music?1:.5;clearInterval(mt);if(music){const P=[262,294,330,392,440,523];let n=0;mt=setInterval(()=>{tone(P[Math.floor(Math.random()*P.length)],1.6,'sine',.025);if(n++%4==0)tone(131,3,'sine',.03)},650)}}
+$('mus').onclick=()=>{toggleMusic();sClick()};$('mus').style.opacity=.5;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+$('start').onclick=()=>{sClick();if(!music)toggleMusic();show('s-intro')};
+$('go').onclick=()=>{sClick();i=0;render();show('s-cards')};
+function render(){const c=C[i],k=$('card');k.className='card';k.innerHTML=`<div class="inner"><div class="face front ${i%2?'alt':''}"><div class="ar" dir="rtl" lang="ar">${c[0]}</div><div class="la">${c[1]}</div></div><div class="face back"><div class="en">${c[2]}</div><div class="nl">🇳🇱 ${c[3]}</div><div class="note">${c[4]}</div></div></div>`;
+$('count').textContent=(i+1)+' / '+C.length;$('prog').style.width=((i+1)/C.length*100)+'%';$('prev').style.visibility=i?'visible':'hidden';$('next').style.visibility=i<C.length-1?'visible':'hidden';$('toTest').style.display=i==C.length-1?'':'none'}
+function flip(){$('card').classList.toggle('flip');sFlip()}
+$('card').onclick=flip;$('card').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+function move(d,cls){const n=i+d;if(n<0||n>=C.length)return;sClick();$('card').classList.add(cls);setTimeout(()=>{i=n;render()},260)}
+$('next').onclick=()=>move(1,'out');$('prev').onclick=()=>move(-1,'back-out');
+let sx=null;$('card').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('card').addEventListener('touchend',e=>{if(sx!==null){const d=e.changedTouches[0].clientX-sx;if(d<-60)move(1,'out');if(d>60)move(-1,'back-out');sx=null}});
+$('toTest').onclick=()=>{sClick();buildTest();show('s-test')};
+let sel=null;
+function buildTest(){sel=null;$('msg').textContent='';const P=$('prompts'),B=$('bank');P.innerHTML='';B.innerHTML='';
+T.forEach(k=>{const d=document.createElement('div');d.className='prompt';d.innerHTML=`<b>${C[k][2]}<small>${C[k][3]}</small></b>`;const s=document.createElement('div');s.className='slot';s.tabIndex=0;s.dataset.k=k;d.appendChild(s);P.appendChild(d);
+s.onclick=()=>slotTap(s);s.ondragover=e=>e.preventDefault();s.ondrop=e=>{e.preventDefault();const b=document.getElementById(e.dataTransfer.getData('text'));if(b)place(b,s)}});
+[...T].sort(()=>Math.random()-.5).forEach(k=>{const b=document.createElement('button');b.className='bub';b.id='b'+k;b.dataset.k=k;b.textContent=C[k][1];b.draggable=true;
+b.ondragstart=e=>e.dataTransfer.setData('text',b.id);b.onclick=()=>{sClick();const was=b.classList.contains('sel');clr();if(!was){sel=b;b.classList.add('sel')}};B.appendChild(b)});
+B.ondragover=e=>e.preventDefault();B.ondrop=e=>{e.preventDefault();const b=document.getElementById(e.dataTransfer.getData('text'));if(b)B.appendChild(b);upd()};upd()}
+function clr(){document.querySelectorAll('.bub').forEach(x=>x.classList.remove('sel'));sel=null}
+function place(b,s){const o=s.firstElementChild;if(o)$('bank').appendChild(o);s.appendChild(b);clr();sClick();upd()}
+function slotTap(s){if(sel)place(sel,s);else if(s.firstElementChild){$('bank').appendChild(s.firstElementChild);sClick();upd()}}
+function upd(){$('check').disabled=$('bank').children.length>0;document.querySelectorAll('.slot').forEach(s=>s.className='slot')}
+$('check').onclick=()=>{let ok=0;document.querySelectorAll('.slot').forEach(s=>{const b=s.firstElementChild,g=b&&b.dataset.k===s.dataset.k;if(g)ok++;s.classList.add(g?'ok':'no')});
+if(ok===T.length){sWin();show('s-win')}else{sBad();$('msg').textContent=`You got ${ok} out of ${T.length}. Fix the red boxes and check again!`}};
+$('finish').onclick=()=>{sClick();show('s-end')};
+$('again').onclick=()=>{sClick();show('s-welcome')};
+</script>
+</body>
+</html>
